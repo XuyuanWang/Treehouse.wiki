@@ -1,4 +1,5 @@
 ```Java
+// 合适的访问权限
 private Map<String, Object> getRiskLevelDonutChartData(List<IaDiscoveryModel> discoveries) {
     if (CollectionUtils.isEmpty(discoveries)) {
         return null;
