@@ -13,11 +13,9 @@ private Map<String, Object> getRiskLevelDonutChartData(List<IaDiscoveryModel> di
     // 5. 缓存将在下文中多次使用的变量，避免重复方法调用造成无谓的性能损耗，并且，建议将此类变量声明为 final
     final int discoveryCount = discoveries.size();
 
-    // 低风险的审计发现
+    // 6. 在实例化集合的同时为其指定合适的初始容量，以避免在后续的 add / put 过程中发生不必要的扩容
     List<IaDiscoveryModel> lowRiskDiscoveries = new ArrayList<IaDiscoveryModel>(discoveryCount);
-    // 中风险的审计发现
     List<IaDiscoveryModel> middleRiskDiscoveries = new ArrayList<IaDiscoveryModel>(discoveryCount);
-    // 高风险的审计发现
     List<IaDiscoveryModel> highRiskDiscoveries = new ArrayList<IaDiscoveryModel>(discoveryCount);
 
     for (int i = 0; i < discoveryCount; i++) {
