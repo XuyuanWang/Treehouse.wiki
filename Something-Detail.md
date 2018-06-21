@@ -14,11 +14,12 @@ private Map<String, Object> getRiskLevelDonutChartData(List<IaDiscoveryModel> di
     // 6. 缓存将在下文中多次使用的变量，避免重复方法调用造成无谓的性能损耗，并且，建议将此类变量声明为 final
     final int discoveryCount = discoveries.size();
 
-    // 7. 在实例化集合的同时为其指定合适的初始容量，以避免在后续在 add / put 过程中发生不必要的扩容
+    // 7. 在实例化集合的同时为其指定合适的初始容量，以避免在后续的 add / put 过程中发生不必要的扩容
     List<IaDiscoveryModel> lowRiskDiscoveries = new ArrayList<IaDiscoveryModel>(discoveryCount);
     List<IaDiscoveryModel> middleRiskDiscoveries = new ArrayList<IaDiscoveryModel>(discoveryCount);
     List<IaDiscoveryModel> highRiskDiscoveries = new ArrayList<IaDiscoveryModel>(discoveryCount);
 
+    // 8. 针对不同的集合选择不同的遍历方式，例如：在 JDK 1.7 环境下遍历一个 ArrayList，for 的性能会全面超越 foreach
     for (int i = 0; i < discoveryCount; i++) {
         IaDiscoveryModel discovery = discoveries.get(i);
 
