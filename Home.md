@@ -1,7 +1,9 @@
 ```Java
 // 1. 为每一个方法设置合适的访问权限，秉持最小原则，例如：仅在本类中使用的方法，一定置为私有
 // 2. 数组、集合的命名统一使用标准的名词复数，不必以诸如"fooArr"、"fooList"这种形式再去标明其类型
+
 private Map<String, Object> getRiskLevelDonutChartData(List<IaDiscoveryModel> discoveries) {
+
     // 3. 判空操作全部借由工具类完成
     if (CollectionUtils.isEmpty(discoveries)) {
         // 4. 尽可能的使用 if-return 结构代替 if-else，以减少代码的层级复杂度
