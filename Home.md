@@ -1,9 +1,5 @@
 ```Java
-/**
- * @see IaDiscoveryComponent#getRiskLevelDonutChartData(java.util.List)
- */
-@Override
-public Map<String, Object> getRiskLevelDonutChartData(List<IaDiscoveryModel> discoveries) {
+private Map<String, Object> getRiskLevelDonutChartData(List<IaDiscoveryModel> discoveries) {
     if (CollectionUtils.isEmpty(discoveries)) {
         return null;
     }
