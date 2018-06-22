@@ -103,21 +103,32 @@ Map<Integer, String> idAndName = new HashMap<Integer, String>(4);
 idAndName.put(1000, "Jack");
 idAndName.put(1001, "Lisa");
 idAndName.put(1002, "David");
+
+
+
+// good
+Set<String> names = new HashSet<String>(4);
+// bad
+// Set<String> names = new HashSet<String>(3);
+// bad
+// Set<String> names = new HashSet<String>();
+
+names.add("Jack");
+names.add("Lisa");
+names.add("David");
 ```
 
 #### 4. 如果某个方法的返回结果将在下文中被多次使用，则建议将其缓存为常量，避免重复方法调用造成无谓的性能损耗
 ```java
-// good
 boolean isContains = false;
 
+// good
 final String name = student.getName();
 if (StringUtils.isNotBlank(name)) {
     isContains = name.contains("Jack");
 }
 
 // bad
-boolean isContains = false;
-
 if (StringUtils.isNotBlank(student.getName())) {
     isContains = student.getName().contains("Jack");
 }
