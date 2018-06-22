@@ -35,3 +35,22 @@
  * @return
  */
 ```
+
+## Java
+#### 1. 秉持最小原则，为每一个方法设置合适的访问权限
+* ###### 例如：仅在本类中使用的方法，一定置为私有
+
+#### 2. 数组与集合的命名统一使用标准的名词复数，不必用特定后缀去标明其类型
+```Java
+// good
+Student[] students;
+
+// bad
+Student[] studentArr;
+
+// good
+List<Student> students;
+
+// bad
+List<Student> studentList;
+```
