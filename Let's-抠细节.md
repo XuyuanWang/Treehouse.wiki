@@ -40,7 +40,8 @@
 #### 1. 秉持最小原则，为每一个方法设置合适的访问权限
 * ###### 例如：仅在本类中使用的方法，一定置为私有
 
-#### 2. 数组与集合的命名统一使用标准的名词复数，不必用特定后缀去标明其类型
+#### 2. 数组与集合的名称不必使用特定后缀去标明其类型
+* ###### Array、List、Set 的命名统一使用标准的名词复数
 ```Java
 // good
 Student[] students;
@@ -48,9 +49,76 @@ Student[] students;
 // bad
 Student[] studentArr;
 
+
+
 // good
 List<Student> students;
 
 // bad
 List<Student> studentList;
+
+
+
+// good
+Set<Student> students;
+
+// bad
+Set<Student> studentSet;
+```
+* ###### Map 的命名最好是关于 key 和 value 的描述
+```java
+// good
+Map<Integer, String> idAndName;
+
+// good
+Map<Integer, Set<Student>> classIdAndStudents;
+
+// bad
+Map<Integer, String> map;
+```
+
+#### 3. 在实例化集合的同时为其指定合适的初始容量，以避免在后续添加元素的过程中发生不必要的扩容
+* ###### List
+```java
+final int maxNumber = 20;
+
+// good
+List<Integer> numbers = new ArrayList<Integer>(maxNumber);
+// bad
+// List<Integer> numbers = new ArrayList<Integer>();
+
+for (int i = 0; i < maxNumber; i++) {
+    students.add(i);
+}
+```
+* ###### Map、Set
+```java
+// good
+Map<Integer, String> idAndName = new HashMap<Integer, String>(4);
+// bad
+// Map<Integer, String> idAndName = new HashMap<Integer, String>(3);
+// bad
+// Map<Integer, String> idAndName = new HashMap<Integer, String>();
+
+idAndName.put(1000, "Jack");
+idAndName.put(1001, "Lisa");
+idAndName.put(1002, "David");
+```
+
+#### 4. 如果某个方法的返回结果将在下文中被多次使用，则建议将其缓存为常量，避免重复方法调用造成无谓的性能损耗
+```java
+// good
+boolean isContains = false;
+
+final String name = student.getName();
+if (StringUtils.isNotBlank(name)) {
+    isContains = name.contains("Jack");
+}
+
+// bad
+boolean isContains = false;
+
+if (StringUtils.isNotBlank(student.getName())) {
+    isContains = student.getName().contains("Jack");
+}
 ```
