@@ -91,7 +91,7 @@ for (int i = 0; i < maxNumber; i++) {
     students.add(i);
 }
 ```
-* ###### Map、Set
+* ###### Map：Map 的初始容量计算规则为：【K-V 对数 / 0.75，得到的商数如果为偶数，那么直接使用该数；如果为奇数，那么向上取该数最接近的偶数】，所以，当 Map 里需要存储 3 对 K-V 时，容量要指定为 4
 ```java
 // good
 Map<Integer, String> idAndName = new HashMap<Integer, String>(4);
@@ -103,9 +103,9 @@ Map<Integer, String> idAndName = new HashMap<Integer, String>(4);
 idAndName.put(1000, "Jack");
 idAndName.put(1001, "Lisa");
 idAndName.put(1002, "David");
-
-
-
+```
+* ###### Set：Set 其实是一种另类的 Map，其初始容量的计算规则与 Map 相同
+```java
 // good
 Set<String> names = new HashSet<String>(4);
 // bad
