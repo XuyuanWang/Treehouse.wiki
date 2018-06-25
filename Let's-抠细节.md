@@ -1,5 +1,8 @@
 ## 注释
-#### 1. [中文文案排版指北](https://github.com/mzlogin/chinese-copywriting-guidelines)
+#### 1. 文案
+![概览](https://goo.gl/images/wsUkUa)
+* ###### [中文文案排版指北](https://github.com/mzlogin/chinese-copywriting-guidelines)
+* ###### [写给大家看的中文排版指南](https://zhuanlan.zhihu.com/p/20506092)
 
 #### 2. 单行注释
 * ###### 注释内容与左侧的双斜线之间保留一个空格
